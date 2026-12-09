@@ -33,8 +33,8 @@ These were observed in practice. They are not official rules.
 **Question 3** depends on where `asApp()` runs:
 
 - **Not used:** answer Not Applicable.
-- **Only in product-event triggers, scheduled triggers or queue consumers acting on their own event:** we answered Not Applicable and passed the automatic check. The reviewers' final view is not known yet.
-- **Reachable from a resolver a user can call:** answer Yes only if the user's permission is checked first, for example by calling `/rest/api/3/mypermissions` as the user. Otherwise fix it before you submit. Note that `/rest/api/3/permissions/check` returns 403 to Forge apps.
+- **Only in product-event triggers, scheduled triggers or queue consumers acting on their own event:** we answered Not Applicable and passed the automatic check. We then asked Atlassian to withdraw that app before human review, so no reviewer has ruled on this case. Explain why no user is involved in the questionnaire's final "additional details" question.
+- **Reachable from a resolver a user can call:** answer Yes only if the user's permission is checked first, for example with `authorize()` from `@forge/api` or by calling `/rest/api/3/mypermissions` as the user. Otherwise fix it before you submit. Atlassian's REST docs say `POST /rest/api/3/permissions/check` needs the Administer Jira permission only to check other users; `authorize()` calls it as the user. Called with `asApp()` for another user's account, it returned 403 for us.
 
 ## Privacy & Security tab
 

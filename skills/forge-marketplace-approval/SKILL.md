@@ -20,7 +20,7 @@ Search the source, skipping `node_modules` and `dist`, for `asApp(`, `asUser(`, 
 
 - No `asApp()` anywhere: Not Applicable.
 - `asApp()` only in product-event triggers, scheduled triggers or queue consumers acting on their own event: Not Applicable, with the reason written out.
-- `asApp()` reachable from a resolver: Yes only if a permission check runs as the user before the call. Otherwise it is a high risk: answering "No" has been rejected automatically within seconds. Suggest calling `/rest/api/3/mypermissions` with `asUser()` first. Note that `/rest/api/3/permissions/check` returns 403 to Forge apps.
+- `asApp()` reachable from a resolver: Yes only if a permission check runs as the user before the call. Otherwise it is a high risk: answering "No" has been rejected automatically within seconds. Suggest `authorize()` from `@forge/api`, or `/rest/api/3/mypermissions` with `asUser()`, before the call. Atlassian's REST docs say `POST /rest/api/3/permissions/check` needs Administer Jira only to check other users; `authorize()` calls it as the user. Called with `asApp()` for another user's account, it returned 403 for us.
 
 ## 3. Other code-based answers
 - Question 8: `console.*` calls that print tokens, passwords, emails or account IDs.
