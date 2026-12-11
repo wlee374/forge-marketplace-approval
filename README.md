@@ -57,4 +57,4 @@ From an AI agent, through Apify's MCP server: `https://mcp.apify.com?tools=bluev
 
 Copy `skills/forge-marketplace-approval` into `~/.claude/skills/` for Claude Code, or into your agent's skills folder.
 
-Made by Blue Variation, who builds Forge apps for Jira and Confluence. Corrections and new rejection cases are welcome as issues.
+Made by [Blue Variation](https://bluevariation.com/atlassian/), who builds Forge apps for Jira and Confluence. Corrections and new rejection cases are welcome as issues.
